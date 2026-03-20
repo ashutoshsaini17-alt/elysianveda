@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elysian Veda Tours — Rooted in Tradition. Alive with Adventure.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #F5EFE0;
+  --warm-white: #FAF6EE;
+  --earth: #8B5E3C;
+  --deep-earth: #5C3D1E;
+  --saffron: #D4820A;
+  --saffron-light: #F0A830;
+  --sage: #6B7C5C;
+  --stone: #C4A882;
+  --dark: #2A1F14;
+  --text-muted: #7A6A55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--dark);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,backdrop-filter 0.4s}
+nav.scrolled{background:rgba(245,239,224,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,94,60,0.15)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--deep-earth);letter-spacing:0.02em;text-decoration:none}
+.nav-logo span{color:var(--saffron)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark);text-decoration:none;opacity:0.75;transition:opacity 0.2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.6rem;border:1px solid var(--saffron);color:var(--saffron);background:transparent;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.25s}
+.nav-cta:hover{background:var(--saffron);color:#fff}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 4rem 5rem}
+.hero-bg{position:absolute;inset:0;background: radial-gradient(ellipse at 70% 40%, rgba(212,130,10,0.08) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(107,124,92,0.1) 0%, transparent 50%), linear-gradient(160deg, #F5EFE0 0%, #EDE3CC 50%, #E8D9BC 100%)}
+.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B5E3C' fill-opacity='1'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-ornament{position:absolute;top:12%;right:8%;width:320px;height:320px;border-radius:50%;border:1px solid rgba(139,94,60,0.12);animation:slowspin 40s linear infinite}
+.hero-ornament::before{content:'';position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(212,130,10,0.1)}
+.hero-ornament::after{content:'';position:absolute;inset:50px;border-radius:50%;border:1px solid rgba(139,94,60,0.08)}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.hero-content{position:relative;z-index:2;max-width:780px}
+.hero-eyebrow{font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--saffron);margin-bottom:1.5rem;opacity:0;animation:fadeup 0.8s 0.2s forwards}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:500;line-height:1.05;color:var(--deep-earth);margin-bottom:1rem;opacity:0;animation:fadeup 0.8s 0.4s forwards}
+.hero h1 em{font-style:italic;color:var(--saffron)}
+.hero-tagline{font-size:1rem;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:2.5rem;font-weight:400;opacity:0;animation:fadeup 0.8s 0.6s forwards}
+.hero-tagline span{color:var(--earth)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeup 0.8s 0.8s forwards}
+.btn-primary{padding:0.9rem 2.5rem;background:var(--saffron);color:#fff;font-family:'Jost',sans-serif;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.25s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--deep-earth)}
+.btn-outline{padding:0.9rem 2.5rem;background:transparent;color:var(--earth);font-family:'Jost',sans-serif;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--earth);cursor:pointer;transition:all 0.25s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:var(--earth);color:#fff}
+.hero-stats{position:absolute;bottom:3rem;right:4rem;display:flex;gap:3rem;z-index:2;opacity:0;animation:fadeup 0.8s 1s forwards}
+.stat{text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--deep-earth);display:block}
+.stat-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted)}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--stone),transparent);margin:0 4rem}
+
+/* SECTION */
+section{padding:6rem 4rem}
+.section-eyebrow{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--saffron);margin-bottom:0.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:500;color:var(--deep-earth);line-height:1.15;margin-bottom:1.2rem}
+.section-sub{font-size:0.95rem;color:var(--text-muted);max-width:520px;line-height:1.8}
+
+/* ABOUT */
+.about{background:var(--warm-white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1100px;margin:0 auto}
+.about-visual{position:relative}
+.about-img-frame{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#D4C5A9 0%,#C4A882 40%,#B8956A 100%);position:relative;overflow:hidden}
+.about-img-frame::before{content:'ॐ';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8rem;color:rgba(255,255,255,0.15);font-family:'Cormorant Garamond',serif}
+.about-accent{position:absolute;top:-20px;right:-20px;width:120px;height:120px;border:1px solid var(--saffron);opacity:0.4}
+.about-accent2{position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;background:var(--saffron);opacity:0.12}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.pillar{padding:1.2rem;border-left:2px solid var(--saffron);background:rgba(212,130,10,0.04)}
+.pillar-icon{font-size:1.2rem;margin-bottom:0.4rem}
+.pillar-name{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--earth);font-weight:500;margin-bottom:0.3rem}
+.pillar-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.6}
+
+/* PACKAGES */
+.packages{background:var(--cream)}
+.packages-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;max-width:1100px;margin-left:auto;margin-right:auto}
+.pkg-filters{display:flex;gap:0.5rem;flex-wrap:wrap}
+.pkg-filter{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.45rem 1.1rem;border:1px solid rgba(139,94,60,0.25);background:transparent;color:var(--text-muted);cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s}
+.pkg-filter.active,.pkg-filter:hover{border-color:var(--saffron);color:var(--saffron)}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.pkg-card{background:var(--warm-white);border:1px solid rgba(196,168,130,0.3);overflow:hidden;transition:transform 0.25s,box-shadow 0.25s;cursor:pointer}
+.pkg-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(92,61,30,0.12)}
+.pkg-card.featured{border-color:var(--saffron)}
+.pkg-thumb{height:180px;background:linear-gradient(135deg,#C4A882,#8B5E3C);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pkg-thumb-icon{font-size:3rem;opacity:0.35}
+.pkg-badge{position:absolute;top:12px;left:12px;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.8rem;background:var(--saffron);color:#fff}
+.pkg-duration{position:absolute;bottom:12px;right:12px;font-size:0.7rem;letter-spacing:0.08em;padding:0.3rem 0.8rem;background:rgba(42,31,20,0.6);color:var(--cream)}
+.pkg-body{padding:1.4rem}
+.pkg-cat{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.5rem}
+.pkg-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--deep-earth);margin-bottom:0.5rem;line-height:1.2}
+.pkg-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem}
+.pkg-highlights{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:1.2rem}
+.pkg-hi{font-size:0.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:0.5rem}
+.pkg-hi::before{content:'—';color:var(--saffron);flex-shrink:0}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid rgba(196,168,130,0.25)}
+.pkg-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--saffron)}
+.pkg-price small{font-family:'Jost',sans-serif;font-size:0.7rem;color:var(--text-muted);font-weight:300}
+.pkg-btn{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.5rem 1.1rem;border:1px solid var(--earth);color:var(--earth);background:transparent;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s}
+.pkg-btn:hover{background:var(--earth);color:#fff}
+.pkg-card.hidden{display:none}
+
+/* EXPERIENCE */
+.experience{background:var(--deep-earth);color:var(--cream)}
+.experience .section-eyebrow{color:var(--saffron-light)}
+.experience .section-title{color:var(--cream)}
+.experience .section-sub{color:rgba(245,239,224,0.6)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3rem;max-width:1100px;margin-left:auto;margin-right:auto}
+.exp-item{padding:2.5rem 2rem;background:rgba(255,255,255,0.04);transition:background 0.3s}
+.exp-item:hover{background:rgba(255,255,255,0.08)}
+.exp-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:600;color:var(--saffron);opacity:0.4;line-height:1;margin-bottom:1rem}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);margin-bottom:0.6rem}
+.exp-desc{font-size:0.82rem;color:rgba(245,239,224,0.55);line-height:1.8}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--warm-white)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:2.5rem auto 0}
+.test-card{padding:2rem;border:1px solid rgba(196,168,130,0.3);position:relative}
+.test-card::before{content:'"';position:absolute;top:1rem;right:1.5rem;font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--saffron);opacity:0.15;line-height:1}
+.test-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--dark);line-height:1.7;margin-bottom:1.2rem}
+.test-author{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--earth)}
+.test-loc{font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem}
+.stars{color:var(--saffron);font-size:0.75rem;margin-bottom:0.8rem;letter-spacing:0.1em}
+
+/* CONTACT */
+.contact{background:linear-gradient(160deg,#EDE3CC 0%,#E4D5B5 100%);position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(139,94,60,0.1)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;max-width:1100px;margin:0 auto}
+.contact-info{padding-top:1rem}
+.contact-detail{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start}
+.contact-icon{width:36px;height:36px;border:1px solid var(--saffron);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem}
+.contact-label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem}
+.contact-val{font-size:0.9rem;color:var(--dark)}
+.contact-form{background:var(--warm-white);padding:2.5rem;border:1px solid rgba(196,168,130,0.3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--earth);margin-bottom:0.5rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.8rem 1rem;border:1px solid rgba(196,168,130,0.4);background:transparent;font-family:'Jost',sans-serif;font-size:0.88rem;color:var(--dark);outline:none;transition:border-color 0.2s;font-weight:300}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--saffron)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group select option{background:var(--cream)}
+.submit-btn{width:100%;padding:1rem;background:var(--saffron);color:#fff;font-family:'Jost',sans-serif;font-size:0.82rem;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.25s;margin-top:0.5rem}
+.submit-btn:hover{background:var(--deep-earth)}
+.form-success{display:none;text-align:center;padding:2rem;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--sage)}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(245,239,224,0.6);padding:3rem 4rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:1.5rem}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream)}
+.footer-brand span{color:var(--saffron)}
+.footer-tagline{font-size:0.75rem;letter-spacing:0.1em;color:rgba(245,239,224,0.35);margin-top:0.3rem}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,239,224,0.45);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--saffron)}
+.footer-copy{font-size:0.72rem;color:rgba(245,239,224,0.25)}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:200;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(37,211,102,0.4);transition:transform 0.2s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:26px;height:26px;fill:#fff}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  .hero{padding:7rem 1.5rem 4rem}
+  .hero-ornament{display:none}
+  .hero-stats{position:static;margin-top:3rem;justify-content:center}
+  .about-grid,.contact-grid,.exp-grid,.test-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .packages-header{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .divider{margin:0 1.5rem}
+  footer{padding:2rem 1.5rem}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Elysian <span>Veda</span> Tours</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#experience">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Rajasthan & Beyond — Curated Journeys</p>
+    <h1>Elysian <em>Veda</em><br/>Tours</h1>
+    <p class="hero-tagline">Rooted in Tradition. <span>Alive with Adventure.</span></p>
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary">Explore Packages</a>
+      <a href="#contact" class="btn-outline">Plan My Journey</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">11+</span><span class="stat-label">Curated Packages</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Journey Types</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Authentic Experiences</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-frame"></div>
+      <div class="about-accent"></div>
+      <div class="about-accent2"></div>
+    </div>
+    <div>
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">Born from the Soul<br/>of Rajasthan</h2>
+      <p class="section-sub">Elysian Veda Tours was born in the heart of Jaipur — Choti Kashi — where every lane holds a story, every temple holds a truth, and every desert trail leads to discovery. We believe travel is not just movement. It is transformation.</p>
+      <p class="section-sub" style="margin-top:1rem">We craft budget-friendly journeys that honour the sacred, celebrate the wild, and reveal the authentic soul of Rajasthan — from pilgrimage trails and Aravalli treks to royal heritage circuits and healing retreats.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🕉️</div>
+          <div class="pillar-name">Spiritual</div>
+          <div class="pillar-desc">Sacred darshans, temple trails & pilgrim yatras</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🏔️</div>
+          <div class="pillar-name">Adventure</div>
+          <div class="pillar-desc">Aravalli treks, desert camps & wildlife safaris</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🏛️</div>
+          <div class="pillar-name">Heritage</div>
+          <div class="pillar-desc">Forts, havelis & royal Rajasthani culture</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <div class="pillar-name">Healing</div>
+          <div class="pillar-desc">Ayurveda, yoga & natural wellness retreats</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="packages-header">
+    <div>
+      <p class="section-eyebrow">Curated Journeys</p>
+      <h2 class="section-title">Our Tour Packages</h2>
+    </div>
+    <div class="pkg-filters">
+      <button class="pkg-filter active" onclick="filterPkg('all',this)">All</button>
+      <button class="pkg-filter" onclick="filterPkg('heritage',this)">Heritage</button>
+      <button class="pkg-filter" onclick="filterPkg('spiritual',this)">Spiritual</button>
+      <button class="pkg-filter" onclick="filterPkg('pilgrimage',this)">Pilgrimage</button>
+      <button class="pkg-filter" onclick="filterPkg('adventure',this)">Adventure</button>
+      <button class="pkg-filter" onclick="filterPkg('honeymoon',this)">Honeymoon</button>
+      <button class="pkg-filter" onclick="filterPkg('healing',this)">Healing</button>
+    </div>
+  </div>
+  <div class="pkg-grid">
+
+    <div class="pkg-card featured" data-cat="spiritual pilgrimage">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#7B5E8A,#4A3560)">
+        <span class="pkg-thumb-icon">🕉️</span>
+        <span class="pkg-badge">Featured</span>
+        <span class="pkg-duration">2 Days / 1 Night</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Spiritual · Pilgrimage</div>
+        <div class="pkg-name">Pinkcity — Choti Kashi Darshan</div>
+        <div class="pkg-desc">Jaipur's divine soul — a soulful 2-day walk through temples, sacred hills & the city known as Choti Kashi.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Aravalli trek + Garh Ganesh Mandir darshan</div>
+          <div class="pkg-hi">Breakfast at iconic Samrat · Govind Devji darshan</div>
+          <div class="pkg-hi">Amer Light & Sound Show · Birla Mandir sunset</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹2,799 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Pinkcity Choti Kashi Darshan')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="heritage">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#C4A882,#8B5E3C)">
+        <span class="pkg-thumb-icon">🏯</span>
+        <span class="pkg-duration">2 Days / 1 Night</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Heritage</div>
+        <div class="pkg-name">Jaipur Pink City Getaway</div>
+        <div class="pkg-desc">A perfect weekend escape through Jaipur's iconic forts, bazaars, and royal cuisine.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Amber Fort + City Palace tour</div>
+          <div class="pkg-hi">Johari Bazaar shopping walk</div>
+          <div class="pkg-hi">Budget guesthouse stay near old city</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹2,499 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Jaipur Pink City Getaway')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="heritage">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#B8956A,#7A5230)">
+        <span class="pkg-thumb-icon">🐪</span>
+        <span class="pkg-duration">4 Days / 3 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Heritage</div>
+        <div class="pkg-name">Royal Rajasthan Circuit</div>
+        <div class="pkg-desc">Jaipur → Ajmer → Pushkar — forts, lakes, and the famous Pushkar Camel Fair vibe.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Hawa Mahal & Jantar Mantar</div>
+          <div class="pkg-hi">Dargah Sharif, Ajmer</div>
+          <div class="pkg-hi">Pushkar Lake & Brahma Temple</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹5,999 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Royal Rajasthan Circuit')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="heritage">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#9E7A4A,#5C3D1E)">
+        <span class="pkg-thumb-icon">🕌</span>
+        <span class="pkg-duration">8 Days / 7 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Heritage</div>
+        <div class="pkg-name">Golden Triangle + Desert</div>
+        <div class="pkg-desc">Delhi → Agra → Jaipur → Jaisalmer — India's classic route with a desert extension.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Taj Mahal sunrise visit</div>
+          <div class="pkg-hi">Jaisalmer sand dune camping</div>
+          <div class="pkg-hi">Camel safari at Sam Sand Dunes</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹12,999 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Golden Triangle + Desert')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="pilgrimage">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#6B8A5E,#3D5C30)">
+        <span class="pkg-thumb-icon">🪔</span>
+        <span class="pkg-duration">2 Days / 1 Night</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Pilgrimage</div>
+        <div class="pkg-name">Pushkar–Ajmer Dargah Yatra</div>
+        <div class="pkg-desc">A short yet spiritually rich trip combining two of India's most visited holy sites.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Brahma Temple, Pushkar</div>
+          <div class="pkg-hi">Dargah Sharif, Ajmer</div>
+          <div class="pkg-hi">Pushkar Lake holy dip</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹1,999 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Pushkar–Ajmer Dargah Yatra')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="pilgrimage">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#7A8B5E,#4A5C30)">
+        <span class="pkg-thumb-icon">⛩️</span>
+        <span class="pkg-duration">5 Days / 4 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Pilgrimage</div>
+        <div class="pkg-name">Char Dham Rajasthan Yatra</div>
+        <div class="pkg-desc">Nathdwara → Eklingji → Ranakpur → Mount Abu — a peaceful pilgrimage through western Rajasthan.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Shrinathji Temple, Nathdwara</div>
+          <div class="pkg-hi">Ranakpur Jain Temples</div>
+          <div class="pkg-hi">Dilwara Temples, Mount Abu</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹6,499 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Char Dham Rajasthan Yatra')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="adventure">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#5E7A6B,#2E4A3C)">
+        <span class="pkg-thumb-icon">🐯</span>
+        <span class="pkg-duration">2 Days / 1 Night</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Adventure · Wildlife</div>
+        <div class="pkg-name">Ranthambore Tiger Safari</div>
+        <div class="pkg-desc">Track the majestic Bengal tiger at one of India's most famous reserves, just 4 hrs from Jaipur.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Jeep safari inside Ranthambore National Park</div>
+          <div class="pkg-hi">Tigers, leopards & crocodiles</div>
+          <div class="pkg-hi">Ranthambore Fort trek (UNESCO)</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹3,499 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Ranthambore Tiger Safari')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="adventure">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#8A7A5E,#5C4A2E)">
+        <span class="pkg-thumb-icon">⛺</span>
+        <span class="pkg-duration">4 Days / 3 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Adventure · Nature</div>
+        <div class="pkg-name">Aravalli Trek & Desert Camp</div>
+        <div class="pkg-desc">Trek the Aravalli hills by day, camp under the stars near Jaisalmer by night.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Guided Aravalli nature trek</div>
+          <div class="pkg-hi">Desert camping with bonfire</div>
+          <div class="pkg-hi">Zip-lining at Mehrangarh, Jodhpur</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹7,299 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Aravalli Trek & Desert Camp')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="honeymoon">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#9E6A7A,#6A3A4A)">
+        <span class="pkg-thumb-icon">🌹</span>
+        <span class="pkg-duration">5 Days / 4 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Honeymoon · Romance</div>
+        <div class="pkg-name">Udaipur Lake Romance</div>
+        <div class="pkg-desc">Udaipur's shimmering lakes and palaces — India's most romantic budget honeymoon destination.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Lake Pichola sunset boat ride</div>
+          <div class="pkg-hi">City Palace & Saheliyon ki Bari</div>
+          <div class="pkg-hi">Candlelit rooftop dinner included</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹8,999 <small>/ couple</small></div>
+          <button class="pkg-btn" onclick="enquire('Udaipur Lake Romance')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="honeymoon">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#8A5E70,#5C2E40)">
+        <span class="pkg-thumb-icon">🏰</span>
+        <span class="pkg-duration">7 Days / 6 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Honeymoon · Heritage</div>
+        <div class="pkg-name">Rajasthan Romantic Escape</div>
+        <div class="pkg-desc">Jaipur → Jodhpur → Udaipur — a fairytale honeymoon through India's most beautiful cities.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Heritage havelis & rooftop stays</div>
+          <div class="pkg-hi">Couple's camel ride at sunset</div>
+          <div class="pkg-hi">Flower petal room decoration</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹15,499 <small>/ couple</small></div>
+          <button class="pkg-btn" onclick="enquire('Rajasthan Romantic Escape')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-cat="healing">
+      <div class="pkg-thumb" style="background:linear-gradient(135deg,#5E8A6B,#2E5A3C)">
+        <span class="pkg-thumb-icon">🌿</span>
+        <span class="pkg-duration">7 Days / 6 Nights</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-cat">Natural Healing · Wellness</div>
+        <div class="pkg-name">Ayurveda & Wellness Retreat</div>
+        <div class="pkg-desc">Mount Abu + Pushkar — yoga, herbal treatments, and spiritual rejuvenation in nature.</div>
+        <div class="pkg-highlights">
+          <div class="pkg-hi">Daily yoga & meditation sessions</div>
+          <div class="pkg-hi">Ayurvedic massage & treatments</div>
+          <div class="pkg-hi">Organic vegetarian meals included</div>
+        </div>
+        <div class="pkg-footer">
+          <div class="pkg-price">₹11,999 <small>/ person</small></div>
+          <button class="pkg-btn" onclick="enquire('Ayurveda & Wellness Retreat')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="experience" id="experience">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-eyebrow">Why Elysian Veda</p>
+    <h2 class="section-title">Travel the Right Way</h2>
+    <p class="section-sub">We don't just book trips — we craft experiences that stay with you long after you return home.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-num">01</div>
+      <div class="exp-title">Local Roots, Deep Knowledge</div>
+      <div class="exp-desc">Born and based in Jaipur, we know every hidden temple, secret trail, and authentic eatery that guidebooks miss.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">02</div>
+      <div class="exp-title">Budget-Friendly, Never Cheap</div>
+      <div class="exp-desc">We believe meaningful travel should be accessible. Our packages deliver rich, genuine experiences without the luxury price tag.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">03</div>
+      <div class="exp-title">Spiritual + Adventure Blend</div>
+      <div class="exp-desc">Our unique blend of darshans, treks, heritage walks, and healing retreats creates journeys that nourish the body and soul.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">04</div>
+      <div class="exp-title">Personalised Attention</div>
+      <div class="exp-desc">Every traveller is different. We tailor each itinerary around your pace, interests, and budget — no cookie-cutter tours.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">05</div>
+      <div class="exp-title">Trusted Local Partners</div>
+      <div class="exp-desc">Our network of vetted hotels, guides, and transport partners ensures safety, comfort, and authenticity at every step.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">06</div>
+      <div class="exp-title">Always Reachable</div>
+      <div class="exp-desc">From first enquiry to safe return, we're just a WhatsApp message away — responsive, reliable, and genuinely caring.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-eyebrow">Traveller Stories</p>
+    <h2 class="section-title">What Our Guests Say</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <div class="test-text">The Choti Kashi Darshan was unlike anything I expected. Garh Ganesh at sunrise, then the Light & Sound show at Amer in the evening — my soul felt full. Truly transformative.</div>
+      <div class="test-author">Priya Sharma</div>
+      <div class="test-loc">Delhi</div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <div class="test-text">Ranthambore was breathtaking. Spotted a tiger on the first safari! The team handled everything seamlessly — transport, permits, hotel. Worth every rupee.</div>
+      <div class="test-author">Rahul Mehta</div>
+      <div class="test-loc">Mumbai</div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <div class="test-text">Our honeymoon in Udaipur was a dream. The rooftop candlelit dinner, the boat ride at golden hour — Elysian Veda made it magical on a budget we could actually afford.</div>
+      <div class="test-author">Kavya & Arjun</div>
+      <div class="test-loc">Bengaluru</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-eyebrow">Get In Touch</p>
+      <h2 class="section-title">Start Your<br/>Journey Today</h2>
+      <p class="section-sub">Tell us where you want to go, and we'll craft a journey that fits your soul and your budget.</p>
+      <div style="margin-top:2.5rem">
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Jaipur, Rajasthan, India</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">WhatsApp / Call</div>
+            <div class="contact-val">+91 XXXXX XXXXX</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">hello@elysianvedatours.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div id="enquiry-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="fname" placeholder="Arjun Sharma"/>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="fphone" placeholder="+91 98765 43210"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Interested Package</label>
+          <select id="fpkg">
+            <option value="">Select a package...</option>
+            <option>Pinkcity — Choti Kashi Darshan</option>
+            <option>Jaipur Pink City Getaway</option>
+            <option>Royal Rajasthan Circuit</option>
+            <option>Golden Triangle + Desert</option>
+            <option>Pushkar–Ajmer Dargah Yatra</option>
+            <option>Char Dham Rajasthan Yatra</option>
+            <option>Ranthambore Tiger Safari</option>
+            <option>Aravalli Trek & Desert Camp</option>
+            <option>Udaipur Lake Romance</option>
+            <option>Rajasthan Romantic Escape</option>
+            <option>Ayurveda & Wellness Retreat</option>
+            <option>Custom / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Travel Date</label>
+            <input type="date" id="fdate"/>
+          </div>
+          <div class="form-group">
+            <label>No. of Travellers</label>
+            <input type="number" id="fcount" placeholder="2" min="1"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message (optional)</label>
+          <textarea id="fmsg" placeholder="Any special requirements, preferences, or questions..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Send Enquiry →</button>
+      </div>
+      <div class="form-success" id="form-success">
+        🙏 Namaste! Your enquiry has been received.<br/>We'll reach out within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Elysian <span>Veda</span> Tours</div>
+      <div class="footer-tagline">Rooted in Tradition. Alive with Adventure.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#packages">Packages</a>
+      <a href="#experience">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Elysian Veda Tours. Jaipur, Rajasthan.</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi! I am interested in your tour packages.','_blank')" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</div>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60)
+})
+
+// Package filter
+function filterPkg(cat,btn){
+  document.querySelectorAll('.pkg-filter').forEach(b=>b.classList.remove('active'))
+  btn.classList.add('active')
+  document.querySelectorAll('.pkg-card').forEach(c=>{
+    const cats=c.dataset.cat||''
+    c.classList.toggle('hidden',cat!=='all'&&!cats.includes(cat))
+  })
+}
+
+// Enquire from card — scroll to form and pre-select
+function enquire(pkgName){
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'})
+  setTimeout(()=>{
+    const sel=document.getElementById('fpkg')
+    for(let i=0;i<sel.options.length;i++){
+      if(sel.options[i].text===pkgName){sel.selectedIndex=i;break}
+    }
+  },600)
+}
+
+// Form submit
+function submitForm(){
+  const name=document.getElementById('fname').value
+  const phone=document.getElementById('fphone').value
+  if(!name||!phone){alert('Please enter your name and phone number.');return}
+  document.getElementById('enquiry-form').style.display='none'
+  document.getElementById('form-success').style.display='block'
+}
+</script>
+</body>
+</html>
